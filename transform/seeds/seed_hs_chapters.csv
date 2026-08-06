@@ -1,0 +1,100 @@
+chapter_code,chapter_description,section_code,section_description
+01,Live animals,I,Live animals and animal products
+02,Meat and edible meat offal,I,Live animals and animal products
+03,"Fish and crustaceans, molluscs and other aquatic invertebrates",I,Live animals and animal products
+04,"Dairy produce; birds' eggs; natural honey; edible products of animal origin, not elsewhere specified",I,Live animals and animal products
+05,"Products of animal origin, not elsewhere specified",I,Live animals and animal products
+06,"Live trees and other plants; bulbs, roots and the like; cut flowers and ornamental foliage",II,Vegetable products
+07,Edible vegetables and certain roots and tubers,II,Vegetable products
+08,Edible fruit and nuts; peel of citrus fruit or melons,II,Vegetable products
+09,"Coffee, tea, mate and spices",II,Vegetable products
+10,Cereals,II,Vegetable products
+11,"Products of the milling industry; malt; starches; inulin; wheat gluten",II,Vegetable products
+12,"Oil seeds and oleaginous fruits; miscellaneous grains, seeds and fruit; industrial or medicinal plants; straw and fodder",II,Vegetable products
+13,"Lac; gums, resins and other vegetable saps and extracts",II,Vegetable products
+14,"Vegetable plaiting materials; vegetable products not elsewhere specified",II,Vegetable products
+15,"Animal or vegetable fats and oils and their cleavage products; prepared edible fats; animal or vegetable waxes",III,Animal or vegetable fats and oils
+16,"Preparations of meat, fish or crustaceans, molluscs or other aquatic invertebrates",IV,"Prepared foodstuffs; beverages, spirits and vinegar; tobacco"
+17,Sugars and sugar confectionery,IV,"Prepared foodstuffs; beverages, spirits and vinegar; tobacco"
+18,Cocoa and cocoa preparations,IV,"Prepared foodstuffs; beverages, spirits and vinegar; tobacco"
+19,"Preparations of cereals, flour, starch or milk; pastrycooks' products",IV,"Prepared foodstuffs; beverages, spirits and vinegar; tobacco"
+20,"Preparations of vegetables, fruit, nuts or other parts of plants",IV,"Prepared foodstuffs; beverages, spirits and vinegar; tobacco"
+21,Miscellaneous edible preparations,IV,"Prepared foodstuffs; beverages, spirits and vinegar; tobacco"
+22,"Beverages, spirits and vinegar",IV,"Prepared foodstuffs; beverages, spirits and vinegar; tobacco"
+23,Residues and waste from the food industries; prepared animal fodder,IV,"Prepared foodstuffs; beverages, spirits and vinegar; tobacco"
+24,Tobacco and manufactured tobacco substitutes,IV,"Prepared foodstuffs; beverages, spirits and vinegar; tobacco"
+25,"Salt; sulphur; earths and stone; plastering materials, lime and cement",V,Mineral products
+26,"Ores, slag and ash",V,Mineral products
+27,"Mineral fuels, mineral oils and products of their distillation; bituminous substances; mineral waxes",V,Mineral products
+28,"Inorganic chemicals; organic or inorganic compounds of precious metals, of rare-earth metals, of radioactive elements or of isotopes",VI,Products of the chemical or allied industries
+29,Organic chemicals,VI,Products of the chemical or allied industries
+30,Pharmaceutical products,VI,Products of the chemical or allied industries
+31,Fertilisers,VI,Products of the chemical or allied industries
+32,"Tanning or dyeing extracts; dyes, pigments, paints, varnishes, putty and mastics; inks",VI,Products of the chemical or allied industries
+33,"Essential oils and resinoids; perfumery, cosmetic or toilet preparations",VI,Products of the chemical or allied industries
+34,"Soap, organic surface-active agents, washing preparations, lubricating preparations, waxes, polishes, candles, modelling pastes, dental preparations",VI,Products of the chemical or allied industries
+35,"Albuminoidal substances; modified starches; glues; enzymes",VI,Products of the chemical or allied industries
+36,"Explosives; pyrotechnic products; matches; pyrophoric alloys; certain combustible preparations",VI,Products of the chemical or allied industries
+37,Photographic or cinematographic goods,VI,Products of the chemical or allied industries
+38,Miscellaneous chemical products,VI,Products of the chemical or allied industries
+39,Plastics and articles thereof,VII,Plastics and rubber and articles thereof
+40,Rubber and articles thereof,VII,Plastics and rubber and articles thereof
+41,Raw hides and skins (other than furskins) and leather,VIII,"Raw hides and skins, leather, furskins and travel goods"
+42,"Articles of leather; saddlery and harness; travel goods, handbags; articles of animal gut",VIII,"Raw hides and skins, leather, furskins and travel goods"
+43,"Furskins and artificial fur; manufactures thereof",VIII,"Raw hides and skins, leather, furskins and travel goods"
+44,Wood and articles of wood; wood charcoal,IX,"Wood, cork, straw and articles thereof"
+45,Cork and articles of cork,IX,"Wood, cork, straw and articles thereof"
+46,"Manufactures of straw, esparto or other plaiting materials; basketware and wickerwork",IX,"Wood, cork, straw and articles thereof"
+47,"Pulp of wood or of other fibrous cellulosic material; recovered paper or paperboard",X,Pulp of wood; paper and paperboard and articles thereof
+48,"Paper and paperboard; articles of paper pulp, of paper or of paperboard",X,Pulp of wood; paper and paperboard and articles thereof
+49,"Printed books, newspapers, pictures and other products of the printing industry; manuscripts and plans",X,Pulp of wood; paper and paperboard and articles thereof
+50,Silk,XI,Textiles and textile articles
+51,"Wool, fine or coarse animal hair; horsehair yarn and woven fabric",XI,Textiles and textile articles
+52,Cotton,XI,Textiles and textile articles
+53,Other vegetable textile fibres; paper yarn and woven fabric of paper yarn,XI,Textiles and textile articles
+54,Man-made filaments; strip and the like of man-made textile materials,XI,Textiles and textile articles
+55,Man-made staple fibres,XI,Textiles and textile articles
+56,"Wadding, felt and nonwovens; special yarns; twine, cordage, ropes and cables",XI,Textiles and textile articles
+57,Carpets and other textile floor coverings,XI,Textiles and textile articles
+58,"Special woven fabrics; tufted textile fabrics; lace; tapestries; trimmings; embroidery",XI,Textiles and textile articles
+59,"Impregnated, coated, covered or laminated textile fabrics; textile articles for industrial use",XI,Textiles and textile articles
+60,Knitted or crocheted fabrics,XI,Textiles and textile articles
+61,"Articles of apparel and clothing accessories, knitted or crocheted",XI,Textiles and textile articles
+62,"Articles of apparel and clothing accessories, not knitted or crocheted",XI,Textiles and textile articles
+63,"Other made up textile articles; sets; worn clothing and worn textile articles; rags",XI,Textiles and textile articles
+64,"Footwear, gaiters and the like; parts of such articles",XII,"Footwear, headgear, umbrellas and prepared feathers"
+65,Headgear and parts thereof,XII,"Footwear, headgear, umbrellas and prepared feathers"
+66,"Umbrellas, sun umbrellas, walking sticks, whips, riding crops and parts thereof",XII,"Footwear, headgear, umbrellas and prepared feathers"
+67,"Prepared feathers and down; artificial flowers; articles of human hair",XII,"Footwear, headgear, umbrellas and prepared feathers"
+68,"Articles of stone, plaster, cement, asbestos, mica or similar materials",XIII,"Articles of stone, ceramic products and glassware"
+69,Ceramic products,XIII,"Articles of stone, ceramic products and glassware"
+70,Glass and glassware,XIII,"Articles of stone, ceramic products and glassware"
+71,"Natural or cultured pearls, precious or semi-precious stones, precious metals; imitation jewellery; coin",XIV,"Pearls, precious stones and metals; imitation jewellery; coin"
+72,Iron and steel,XV,Base metals and articles of base metal
+73,Articles of iron or steel,XV,Base metals and articles of base metal
+74,Copper and articles thereof,XV,Base metals and articles of base metal
+75,Nickel and articles thereof,XV,Base metals and articles of base metal
+76,Aluminium and articles thereof,XV,Base metals and articles of base metal
+77,(Reserved for possible future use in the Harmonized System),XV,Base metals and articles of base metal
+78,Lead and articles thereof,XV,Base metals and articles of base metal
+79,Zinc and articles thereof,XV,Base metals and articles of base metal
+80,Tin and articles thereof,XV,Base metals and articles of base metal
+81,Other base metals; cermets; articles thereof,XV,Base metals and articles of base metal
+82,"Tools, implements, cutlery, spoons and forks, of base metal; parts thereof",XV,Base metals and articles of base metal
+83,Miscellaneous articles of base metal,XV,Base metals and articles of base metal
+84,"Nuclear reactors, boilers, machinery and mechanical appliances; parts thereof",XVI,Machinery and mechanical appliances; electrical equipment
+85,"Electrical machinery and equipment and parts thereof; sound and television recorders and reproducers",XVI,Machinery and mechanical appliances; electrical equipment
+86,"Railway or tramway locomotives, rolling stock and parts thereof; track fixtures and fittings; traffic signalling equipment",XVII,"Vehicles, aircraft, vessels and associated transport equipment"
+87,"Vehicles other than railway or tramway rolling stock, and parts and accessories thereof",XVII,"Vehicles, aircraft, vessels and associated transport equipment"
+88,"Aircraft, spacecraft, and parts thereof",XVII,"Vehicles, aircraft, vessels and associated transport equipment"
+89,"Ships, boats and floating structures",XVII,"Vehicles, aircraft, vessels and associated transport equipment"
+90,"Optical, photographic, cinematographic, measuring, checking, precision, medical or surgical instruments and apparatus",XVIII,"Optical, medical and precision instruments; clocks; musical instruments"
+91,Clocks and watches and parts thereof,XVIII,"Optical, medical and precision instruments; clocks; musical instruments"
+92,Musical instruments; parts and accessories of such articles,XVIII,"Optical, medical and precision instruments; clocks; musical instruments"
+93,"Arms and ammunition; parts and accessories thereof",XIX,Arms and ammunition; parts and accessories thereof
+94,"Furniture; bedding, mattresses, cushions; lamps and lighting fittings; illuminated signs; prefabricated buildings",XX,Miscellaneous manufactured articles
+95,"Toys, games and sports requisites; parts and accessories thereof",XX,Miscellaneous manufactured articles
+96,Miscellaneous manufactured articles,XX,Miscellaneous manufactured articles
+97,"Works of art, collectors' pieces and antiques",XXI,"Works of art, collectors' pieces and antiques"
+98,Special classification provisions (New Zealand national use),XXII,Special classification provisions (national use)
+99,Confidential and low-value trade (New Zealand national use),XXII,Special classification provisions (national use)
