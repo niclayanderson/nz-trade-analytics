@@ -1,0 +1,151 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: Conformed date dimension, daily grain, generated not sourced.
+    columns:
+      - name: date_key
+        description: Integer YYYYMMDD surrogate key.
+        data_tests:
+          - unique
+          - not_null
+      - name: date_day
+        data_tests:
+          - unique
+          - not_null
+      - name: nz_financial_year
+        description: NZ financial year (1 April - 31 March), labelled by end year.
+        data_tests:
+          - not_null
+
+  - name: dim_commodity
+    description: >
+      Type 1 commodity dimension. One row per HS10 code observed in trade data,
+      with the code hierarchy flattened to chapter, heading and subheading.
+    columns:
+      - name: commodity_key
+        data_tests:
+          - unique
+          - not_null
+      - name: hs_code
+        data_tests:
+          - unique
+          - not_null
+      - name: hs_chapter_code
+        description: First two HS digits.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('seed_hs_chapters')
+                field: chapter_code
+      - name: hs_chapter_description
+        description: >
+          From seed_hs_chapters. Not null is enforced: a null here means the
+          data contains an HS chapter the reference seed does not know about,
+          which is a maintenance signal rather than acceptable sparsity.
+        data_tests:
+          - not_null
+      - name: hs_section_code
+        data_tests:
+          - not_null
+
+  - name: dim_country
+    description: >
+      Type 2 partner country dimension. One row per country per period during
+      which its attributes held; facts resolve by reference month.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - country_name
+              - valid_from
+    columns:
+      - name: country_key
+        data_tests:
+          - unique
+          - not_null
+      - name: country_name
+        data_tests:
+          - not_null
+      - name: entity_type
+        description: >
+          Country, Territory, Special or Unclassified. 'Special' covers the
+          non-country reporting entities Stats NZ puts in the country field.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Country", "Territory", "Special", "Unclassified"]
+      - name: valid_from
+        data_tests:
+          - not_null
+      - name: valid_to
+        data_tests:
+          - not_null
+      - name: is_current_version
+        data_tests:
+          - not_null
+
+  - name: fct_trade_transactions
+    description: >
+      Merchandise trade fact. Grain: reference month x HS10 commodity x partner
+      country x trade direction. Exports and imports are unioned with direction
+      as a degenerate dimension; see the model header for why.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - month_start_date
+              - commodity_key
+              - country_key
+              - trade_direction
+    columns:
+      - name: trade_transaction_key
+        data_tests:
+          - unique
+          - not_null
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: commodity_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_commodity')
+                field: commodity_key
+      - name: country_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_country')
+                field: country_key
+      - name: trade_direction
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["Export", "Import"]
+      - name: value_nzd
+        description: >
+          Export FOB or import VFD, NZD. Both exclude international freight and
+          insurance, which is what makes them comparable.
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: true
+      - name: trade_balance_nzd
+        description: value_nzd signed positive for exports, negative for imports.
+        data_tests:
+          - not_null
+      - name: quantity
+        description: >
+          In the commodity's own unit of measure. Null where the commodity has
+          no unit; deliberately not zero-filled, since a zero would be summed.
