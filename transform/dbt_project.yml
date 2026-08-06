@@ -1,0 +1,56 @@
+name: nz_trade
+version: 1.0.0
+config-version: 2
+
+profile: nz_trade
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  nz_trade:
+    staging:
+      # Views: staging is a rename-and-cast layer, materialising it would only
+      # duplicate the raw tables on disk for no query-time benefit.
+      +materialized: view
+      +schema: staging
+    intermediate:
+      # Ephemeral: business logic that exists to serve the marts, not to be
+      # queried directly. Keeps the warehouse surface area to the star schema.
+      +materialized: ephemeral
+    marts:
+      +materialized: table
+      +schema: marts
+
+seeds:
+  nz_trade:
+    +schema: reference
+    seed_hs_chapters:
+      +column_types:
+        chapter_code: varchar
+        section_code: varchar
+    seed_country_attributes:
+      +column_types:
+        valid_from: date
+        valid_to: date
+
+vars:
+  # Bounds for dim_date. Widened rather than derived from the fact so the date
+  # dimension stays stable when the loaded year range changes.
+  date_spine_start: "2015-01-01"
+  date_spine_end: "2031-01-01"
+  # Trailing months re-processed on every incremental run of
+  # fct_trade_transactions. Stats NZ revises published months in place, and a
+  # revision can land against a month that is no longer the most recent one.
+  incremental_lookback_months: 3
+  # Rows below this share of total value are allowed to fall outside the curated
+  # country reference data before the coverage test fails. See
+  # tests/assert_country_reference_coverage.sql.
+  max_unmapped_country_value_share: 0.02
