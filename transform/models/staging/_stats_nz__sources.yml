@@ -1,0 +1,72 @@
+version: 2
+
+sources:
+  - name: stats_nz
+    description: >
+      Stats NZ Overseas Merchandise Trade, HS10-by-country extracts, landed
+      untransformed by `ingestion/`. One row per month x HS10 commodity code x
+      partner country. Loaded from annual zipped CSVs; the Stats NZ open data
+      API closed in August 2024.
+    schema: raw
+
+    config:
+      # Freshness is measured against load time, not data time: the question
+      # this answers is "did the pipeline run", which is the failure the
+      # warehouse can actually detect. Whether Stats NZ has published a new
+      # month is a different question, and the annual release cadence of these
+      # extracts is why the thresholds are in weeks rather than hours.
+      loaded_at_field: _loaded_at
+      freshness:
+        warn_after: {count: 45, period: day}
+        error_after: {count: 90, period: day}
+
+    tables:
+      - name: omt_exports_hs10_by_country
+        description: Export and re-export values and quantities, FOB basis.
+        columns:
+          - name: month
+            description: Reference month as a 'YYYYMM' string.
+            data_tests:
+              - not_null
+          - name: hs
+            description: >
+              10-digit Harmonised System code. Held as text — leading zeros are
+              significant and identify the HS chapter.
+            data_tests:
+              - not_null
+          - name: country
+            description: Partner country, Stats NZ naming (not ISO).
+            data_tests:
+              - not_null
+          - name: total_export_FOB
+            description: Exports plus re-exports, free on board, NZD.
+          - name: status
+            description: Revision status of the row, 'Final' or 'Provisional'.
+            data_tests:
+              - accepted_values:
+                  arguments:
+                    values: ["Final", "Provisional"]
+
+      - name: omt_imports_hs10_by_country
+        description: Import values on both VFD and CIF bases, and quantities.
+        columns:
+          - name: month
+            data_tests:
+              - not_null
+          - name: hs
+            data_tests:
+              - not_null
+          - name: country
+            data_tests:
+              - not_null
+          - name: vfd
+            description: >
+              Value for duty, NZD. The import measure comparable with export FOB
+              because both exclude international freight and insurance.
+          - name: cif
+            description: Cost, insurance and freight, NZD. Always >= vfd.
+          - name: status
+            data_tests:
+              - accepted_values:
+                  arguments:
+                    values: ["Final", "Provisional"]
