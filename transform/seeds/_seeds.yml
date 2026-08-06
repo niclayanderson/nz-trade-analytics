@@ -1,0 +1,57 @@
+version: 2
+
+seeds:
+  - name: seed_hs_chapters
+    description: >
+      Harmonised System chapters (01-97) and their sections, plus the two
+      chapters New Zealand uses nationally (98 special provisions, 99
+      confidential and low-value trade). Maintained reference data — the source
+      files carry no chapter or section names.
+    columns:
+      - name: chapter_code
+        description: Two-digit HS chapter, zero padded.
+        data_tests:
+          - unique
+          - not_null
+      - name: chapter_description
+        data_tests:
+          - not_null
+      - name: section_code
+        description: Roman-numeral HS section.
+        data_tests:
+          - not_null
+
+  - name: seed_country_attributes
+    description: >
+      Partner country attributes with effective dates. One row per country per
+      period during which its attributes held; this is the source of the Type 2
+      history in dim_country.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - country_name
+              - valid_from
+    columns:
+      - name: country_name
+        description: Must match the Stats NZ spelling exactly — it is the join key.
+        data_tests:
+          - not_null
+      - name: region
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  ["Africa", "Americas", "Asia", "Europe", "Oceania", "Antarctica", "Not applicable"]
+      - name: entity_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Country", "Territory", "Special"]
+      - name: valid_from
+        data_tests:
+          - not_null
+      - name: valid_to
+        data_tests:
+          - not_null
