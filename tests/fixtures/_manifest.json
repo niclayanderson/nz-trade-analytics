@@ -1,0 +1,76 @@
+{
+  "source": "Sampled from Stats NZ OMT data by tests/make_fixtures.py",
+  "generated_at": "2026-08-06T03:54:23.967298+00:00",
+  "files": [
+    {
+      "file": "2020_Exports_HS10_by_Country.zip",
+      "url": null,
+      "bytes": 6224,
+      "sha256": "287b275b91efeba71c981fe6a23e2add6262ef76f2e59fefbd231b5bec4397de",
+      "fetched_at": "2026-08-06T03:54:22.720425+00:00"
+    },
+    {
+      "file": "2021_Exports_HS10_by_Country.zip",
+      "url": null,
+      "bytes": 5232,
+      "sha256": "cceff427caeea26bf629d226e3786205df3e437894f93c26d6e7054312f37aa9",
+      "fetched_at": "2026-08-06T03:54:22.721428+00:00"
+    },
+    {
+      "file": "2022_Exports_HS10_by_Country.zip",
+      "url": null,
+      "bytes": 5620,
+      "sha256": "adf3a5a7b1db10a2da597602fc144f49f1b621a9a726d4a856f2a691f8f64b2d",
+      "fetched_at": "2026-08-06T03:54:22.723425+00:00"
+    },
+    {
+      "file": "2023_Exports_HS10_by_Country.zip",
+      "url": null,
+      "bytes": 6458,
+      "sha256": "2a3e2b3d86b60c4483175134922f5285e151b7ea114ba66586decf8d57b7416b",
+      "fetched_at": "2026-08-06T03:54:22.724424+00:00"
+    },
+    {
+      "file": "2024_Exports_HS10_by_Country.zip",
+      "url": null,
+      "bytes": 5776,
+      "sha256": "9bbbacb63e167018d69674d7687e0611e1cad84341d940f515d18af09cda47b6",
+      "fetched_at": "2026-08-06T03:54:22.727424+00:00"
+    },
+    {
+      "file": "2020_Imports_HS10_by_Country.zip",
+      "url": null,
+      "bytes": 6552,
+      "sha256": "339d3ea2e8cb7fa15872d740a5c3e4eee21cc841316c627a40889e212dc95c75",
+      "fetched_at": "2026-08-06T03:54:23.961068+00:00"
+    },
+    {
+      "file": "2021_Imports_HS10_by_Country.zip",
+      "url": null,
+      "bytes": 6261,
+      "sha256": "e44996dee7298f8f61c47b7c3ef90e149926776cc0a33bff14a241b248ec2e17",
+      "fetched_at": "2026-08-06T03:54:23.962075+00:00"
+    },
+    {
+      "file": "2022_Imports_HS10_by_Country.zip",
+      "url": null,
+      "bytes": 6057,
+      "sha256": "4b1d91e1996ba5a0dd5d5e54759be4d6f30b773dacbf0c100f724549d009e68d",
+      "fetched_at": "2026-08-06T03:54:23.964074+00:00"
+    },
+    {
+      "file": "2023_Imports_HS10_by_Country.zip",
+      "url": null,
+      "bytes": 6532,
+      "sha256": "55fd9e20d89ee93c9e2239716848d2a1bb4def47e170bb370fd1aca290665371",
+      "fetched_at": "2026-08-06T03:54:23.965059+00:00"
+    },
+    {
+      "file": "2024_Imports_HS10_by_Country.zip",
+      "url": null,
+      "bytes": 6169,
+      "sha256": "b954a3b160c445fb278923613dc9de2fc05e0dd6e49c338a30fdbf926b04a2a7",
+      "fetched_at": "2026-08-06T03:54:23.967298+00:00"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+name: dbt CI
+
+# Runs on every pull request into main, and on main itself so the default
+# branch always has a known-good status. Branch protection on main requires
+# the `build` job to pass, which is what makes a red test block a merge rather
+# than merely report one.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DBT_PROFILES_DIR: ${{ github.workspace }}/transform
+  DBT_DUCKDB_PATH: ${{ github.workspace }}/data/nz_trade.duckdb
+
+jobs:
+  build:
+    name: build and test (DuckDB)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Configure dbt profile
+        # profiles.yml is gitignored and reads every value from the environment,
+        # so CI materialises it from the committed example. Nothing secret is
+        # involved: the DuckDB target needs a file path and nothing else.
+        run: cp transform/profiles.example.yml transform/profiles.yml
+
+      - name: Load fixtures into DuckDB
+        # Committed sample of the real extracts, loaded through the production
+        # loader. CI never reaches out to stats.govt.nz, so a merge cannot be
+        # blocked by a government web server being down.
+        run: python ingestion/load_duckdb.py --raw-dir tests/fixtures --db "$DBT_DUCKDB_PATH"
+
+      - name: dbt deps
+        working-directory: transform
+        run: dbt deps
+
+      - name: dbt build
+        working-directory: transform
+        run: dbt build
+
+      - name: dbt build (second run, incremental path)
+        working-directory: transform
+        # The first run creates fct_trade_transactions; only the second one
+        # compiles and executes the is_incremental() branch. Without this step
+        # the incremental logic would be entirely untested in CI, which is
+        # exactly where an incremental model tends to break.
+        run: dbt build
+
+      - name: dbt source freshness
+        working-directory: transform
+        run: dbt source freshness
+
+      - name: dbt docs generate
+        working-directory: transform
+        run: dbt docs generate --static
+
+      - name: Upload dbt artefacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dbt-target
+          path: |
+            transform/target/manifest.json
+            transform/target/run_results.json
+            transform/target/static_index.html
+          retention-days: 14
