@@ -1,0 +1,92 @@
+version: 2
+
+models:
+  - name: stg_stats_nz__exports
+    description: >
+      Stats NZ export and re-export lines, renamed and typed. One row per
+      reference month x HS10 code x partner country.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - month_key
+              - hs_code
+              - partner_country_name
+          config:
+            # This is the assertion that the declared source grain is real. If
+            # it ever fails the fact table grain is wrong, not the test.
+            severity: error
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "length(hs_code) = 10"
+    columns:
+      - name: month_start_date
+        description: First day of the reference month.
+        data_tests:
+          - not_null
+      - name: hs_code
+        description: 10-digit HS code, leading zeros preserved.
+        data_tests:
+          - not_null
+      - name: partner_country_name
+        data_tests:
+          - not_null
+      - name: total_export_value_fob_nzd
+        description: Exports plus re-exports, FOB, NZD.
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: true
+      - name: revision_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Final", "Provisional"]
+
+  - name: stg_stats_nz__imports
+    description: >
+      Stats NZ import lines, renamed and typed. One row per reference month x
+      HS10 code x partner country.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - month_key
+              - hs_code
+              - partner_country_name
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "length(hs_code) = 10"
+    columns:
+      - name: month_start_date
+        data_tests:
+          - not_null
+      - name: hs_code
+        data_tests:
+          - not_null
+      - name: partner_country_name
+        data_tests:
+          - not_null
+      - name: import_value_vfd_nzd
+        description: Value for duty, NZD. Comparable with export FOB.
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: true
+      - name: import_value_cif_nzd
+        description: >
+          Cost, insurance and freight, NZD. Should be at least VFD, since CIF
+          adds freight and insurance to the same goods value. A small number of
+          published rows violate this; the tolerance is asserted in
+          tests/assert_import_cif_not_below_vfd.sql rather than here.
+        data_tests:
+          - not_null
+      - name: revision_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Final", "Provisional"]
