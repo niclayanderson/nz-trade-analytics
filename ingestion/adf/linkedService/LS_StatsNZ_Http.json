@@ -1,0 +1,14 @@
+{
+    "name": "LS_StatsNZ_Http",
+    "type": "Microsoft.DataFactory/factories/linkedservices",
+    "properties": {
+        "description": "Stats NZ bulk dataset host. Anonymous — this is open public data, so there is no credential to hold.",
+        "annotations": ["ingestion", "public-source"],
+        "type": "HttpServer",
+        "typeProperties": {
+            "url": "https://www3.stats.govt.nz/",
+            "enableServerCertificateValidation": true,
+            "authenticationType": "Anonymous"
+        }
+    }
+}

@@ -1,0 +1,12 @@
+{
+    "name": "LS_AzureKeyVault",
+    "type": "Microsoft.DataFactory/factories/linkedservices",
+    "properties": {
+        "description": "Key Vault holding the storage credential. Referenced rather than inlined so no secret is ever written into a resource definition, and therefore never into this repository.",
+        "annotations": ["security"],
+        "type": "AzureKeyVault",
+        "typeProperties": {
+            "baseUrl": "https://kv-nztrade.vault.azure.net/"
+        }
+    }
+}
