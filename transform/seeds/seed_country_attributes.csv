@@ -1,0 +1,244 @@
+country_name,iso_alpha3,region,sub_region,entity_type,is_eu_member,is_eurozone_member,valid_from,valid_to
+"China, People's Republic of",CHN,Asia,Eastern Asia,Country,false,false,1900-01-01,9999-12-31
+Australia,AUS,Oceania,Australia and New Zealand,Country,false,false,1900-01-01,9999-12-31
+United States of America,USA,Americas,Northern America,Country,false,false,1900-01-01,9999-12-31
+Japan,JPN,Asia,Eastern Asia,Country,false,false,1900-01-01,9999-12-31
+"Korea, Republic of",KOR,Asia,Eastern Asia,Country,false,false,1900-01-01,9999-12-31
+Singapore,SGP,Asia,South-eastern Asia,Country,false,false,1900-01-01,9999-12-31
+Thailand,THA,Asia,South-eastern Asia,Country,false,false,1900-01-01,9999-12-31
+Germany,DEU,Europe,Western Europe,Country,true,true,1900-01-01,9999-12-31
+Malaysia,MYS,Asia,South-eastern Asia,Country,false,false,1900-01-01,9999-12-31
+United Kingdom,GBR,Europe,Northern Europe,Country,true,false,1900-01-01,2020-12-31
+United Kingdom,GBR,Europe,Northern Europe,Country,false,false,2021-01-01,9999-12-31
+Indonesia,IDN,Asia,South-eastern Asia,Country,false,false,1900-01-01,9999-12-31
+Taiwan,TWN,Asia,Eastern Asia,Country,false,false,1900-01-01,9999-12-31
+Viet Nam,VNM,Asia,South-eastern Asia,Country,false,false,1900-01-01,9999-12-31
+United Arab Emirates,ARE,Asia,Western Asia,Country,false,false,1900-01-01,9999-12-31
+Italy,ITA,Europe,Southern Europe,Country,true,true,1900-01-01,9999-12-31
+France,FRA,Europe,Western Europe,Country,true,true,1900-01-01,9999-12-31
+Canada,CAN,Americas,Northern America,Country,false,false,1900-01-01,9999-12-31
+Netherlands,NLD,Europe,Western Europe,Country,true,true,1900-01-01,9999-12-31
+India,IND,Asia,Southern Asia,Country,false,false,1900-01-01,9999-12-31
+Hong Kong (Special Administrative Region),HKG,Asia,Eastern Asia,Territory,false,false,1900-01-01,9999-12-31
+Saudi Arabia,SAU,Asia,Western Asia,Country,false,false,1900-01-01,9999-12-31
+Mexico,MEX,Americas,Latin America and the Caribbean,Country,false,false,1900-01-01,9999-12-31
+Philippines,PHL,Asia,South-eastern Asia,Country,false,false,1900-01-01,9999-12-31
+Belgium,BEL,Europe,Western Europe,Country,true,true,1900-01-01,9999-12-31
+Destination Unknown - EU,,Europe,Unallocated,Special,true,false,1900-01-01,9999-12-31
+Spain,ESP,Europe,Southern Europe,Country,true,true,1900-01-01,9999-12-31
+Bangladesh,BGD,Asia,Southern Asia,Country,false,false,1900-01-01,9999-12-31
+Algeria,DZA,Africa,Northern Africa,Country,false,false,1900-01-01,9999-12-31
+Switzerland,CHE,Europe,Western Europe,Country,false,false,1900-01-01,9999-12-31
+Fiji,FJI,Oceania,Melanesia,Country,false,false,1900-01-01,9999-12-31
+Denmark,DNK,Europe,Northern Europe,Country,true,false,1900-01-01,9999-12-31
+Poland,POL,Europe,Eastern Europe,Country,true,false,1900-01-01,9999-12-31
+Sweden,SWE,Europe,Northern Europe,Country,true,false,1900-01-01,9999-12-31
+Ireland,IRL,Europe,Northern Europe,Country,true,true,1900-01-01,9999-12-31
+Sri Lanka,LKA,Asia,Southern Asia,Country,false,false,1900-01-01,9999-12-31
+Austria,AUT,Europe,Western Europe,Country,true,true,1900-01-01,9999-12-31
+Brazil,BRA,Americas,Latin America and the Caribbean,Country,false,false,1900-01-01,9999-12-31
+South Africa,ZAF,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Argentina,ARG,Americas,Latin America and the Caribbean,Country,false,false,1900-01-01,9999-12-31
+Turkiye,TUR,Asia,Western Asia,Country,false,false,1900-01-01,9999-12-31
+Egypt,EGY,Africa,Northern Africa,Country,false,false,1900-01-01,9999-12-31
+Chile,CHL,Americas,Latin America and the Caribbean,Country,false,false,1900-01-01,9999-12-31
+Czechia,CZE,Europe,Eastern Europe,Country,true,false,1900-01-01,9999-12-31
+Ships' Bunkering,,Not applicable,Not applicable,Special,false,false,1900-01-01,9999-12-31
+Russia,RUS,Europe,Eastern Europe,Country,false,false,1900-01-01,9999-12-31
+Israel,ISR,Asia,Western Asia,Country,false,false,1900-01-01,9999-12-31
+Papua New Guinea,PNG,Oceania,Melanesia,Country,false,false,1900-01-01,9999-12-31
+Finland,FIN,Europe,Northern Europe,Country,true,true,1900-01-01,9999-12-31
+Nigeria,NGA,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+French Polynesia,PYF,Oceania,Polynesia,Territory,false,false,1900-01-01,9999-12-31
+New Zealand,NZL,Oceania,Australia and New Zealand,Special,false,false,1900-01-01,9999-12-31
+Hungary,HUN,Europe,Eastern Europe,Country,true,false,1900-01-01,9999-12-31
+Peru,PER,Americas,Latin America and the Caribbean,Country,false,false,1900-01-01,9999-12-31
+Oman,OMN,Asia,Western Asia,Country,false,false,1900-01-01,9999-12-31
+Slovakia,SVK,Europe,Eastern Europe,Country,true,true,1900-01-01,9999-12-31
+Samoa,WSM,Oceania,Polynesia,Country,false,false,1900-01-01,9999-12-31
+New Caledonia,NCL,Oceania,Melanesia,Territory,false,false,1900-01-01,9999-12-31
+Cook Islands,COK,Oceania,Polynesia,Country,false,false,1900-01-01,9999-12-31
+Pakistan,PAK,Asia,Southern Asia,Country,false,false,1900-01-01,9999-12-31
+Norway,NOR,Europe,Northern Europe,Country,false,false,1900-01-01,9999-12-31
+Kuwait,KWT,Asia,Western Asia,Country,false,false,1900-01-01,9999-12-31
+Greece,GRC,Europe,Southern Europe,Country,true,true,1900-01-01,9999-12-31
+Morocco,MAR,Africa,Northern Africa,Country,false,false,1900-01-01,9999-12-31
+Libya,LBY,Africa,Northern Africa,Country,false,false,1900-01-01,9999-12-31
+Portugal,PRT,Europe,Southern Europe,Country,true,true,1900-01-01,9999-12-31
+Passengers' Effects,,Not applicable,Not applicable,Special,false,false,1900-01-01,9999-12-31
+Brunei Darussalam,BRN,Asia,South-eastern Asia,Country,false,false,1900-01-01,9999-12-31
+Trinidad and Tobago,TTO,Americas,Latin America and the Caribbean,Country,false,false,1900-01-01,9999-12-31
+Mauritius,MUS,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Romania,ROU,Europe,Eastern Europe,Country,true,false,1900-01-01,9999-12-31
+Tonga,TON,Oceania,Polynesia,Country,false,false,1900-01-01,9999-12-31
+Qatar,QAT,Asia,Western Asia,Country,false,false,1900-01-01,9999-12-31
+Guatemala,GTM,Americas,Latin America and the Caribbean,Country,false,false,1900-01-01,9999-12-31
+Jordan,JOR,Asia,Western Asia,Country,false,false,1900-01-01,9999-12-31
+Bahrain,BHR,Asia,Western Asia,Country,false,false,1900-01-01,9999-12-31
+Ecuador,ECU,Americas,Latin America and the Caribbean,Country,false,false,1900-01-01,9999-12-31
+Cambodia,KHM,Asia,South-eastern Asia,Country,false,false,1900-01-01,9999-12-31
+Georgia,GEO,Asia,Western Asia,Country,false,false,1900-01-01,9999-12-31
+Sudan,SDN,Africa,Northern Africa,Country,false,false,1900-01-01,9999-12-31
+Lithuania,LTU,Europe,Northern Europe,Country,true,true,1900-01-01,9999-12-31
+Jamaica,JAM,Americas,Latin America and the Caribbean,Country,false,false,1900-01-01,9999-12-31
+Vanuatu,VUT,Oceania,Melanesia,Country,false,false,1900-01-01,9999-12-31
+Panama,PAN,Americas,Latin America and the Caribbean,Country,false,false,1900-01-01,9999-12-31
+Colombia,COL,Americas,Latin America and the Caribbean,Country,false,false,1900-01-01,9999-12-31
+El Salvador,SLV,Americas,Latin America and the Caribbean,Country,false,false,1900-01-01,9999-12-31
+Ghana,GHA,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Myanmar,MMR,Asia,South-eastern Asia,Country,false,false,1900-01-01,9999-12-31
+Cuba,CUB,Americas,Latin America and the Caribbean,Country,false,false,1900-01-01,9999-12-31
+Bulgaria,BGR,Europe,Eastern Europe,Country,true,false,1900-01-01,9999-12-31
+Dominican Republic,DOM,Americas,Latin America and the Caribbean,Country,false,false,1900-01-01,9999-12-31
+Solomon Islands,SLB,Oceania,Melanesia,Country,false,false,1900-01-01,9999-12-31
+Ships' Stores,,Not applicable,Not applicable,Special,false,false,1900-01-01,9999-12-31
+Slovenia,SVN,Europe,Southern Europe,Country,true,true,1900-01-01,9999-12-31
+Costa Rica,CRI,Americas,Latin America and the Caribbean,Country,false,false,1900-01-01,9999-12-31
+"Samoa, American",ASM,Oceania,Polynesia,Territory,false,false,1900-01-01,9999-12-31
+Cameroon,CMR,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Cote D'Ivoire,CIV,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Puerto Rico,PRI,Americas,Latin America and the Caribbean,Territory,false,false,1900-01-01,9999-12-31
+Guyana,GUY,Americas,Latin America and the Caribbean,Country,false,false,1900-01-01,9999-12-31
+Ukraine,UKR,Europe,Eastern Europe,Country,false,false,1900-01-01,9999-12-31
+Togo,TGO,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Latvia,LVA,Europe,Northern Europe,Country,true,true,1900-01-01,9999-12-31
+Barbados,BRB,Americas,Latin America and the Caribbean,Country,false,false,1900-01-01,9999-12-31
+Estonia,EST,Europe,Northern Europe,Country,true,true,1900-01-01,9999-12-31
+Tunisia,TUN,Africa,Northern Africa,Country,false,false,1900-01-01,9999-12-31
+Uruguay,URY,Americas,Latin America and the Caribbean,Country,false,false,1900-01-01,9999-12-31
+Niue,NIU,Oceania,Polynesia,Country,false,false,1900-01-01,9999-12-31
+Cyprus,CYP,Asia,Western Asia,Country,true,true,1900-01-01,9999-12-31
+Nepal,NPL,Asia,Southern Asia,Country,false,false,1900-01-01,9999-12-31
+Maldives,MDV,Asia,Southern Asia,Country,false,false,1900-01-01,9999-12-31
+Azerbaijan,AZE,Asia,Western Asia,Country,false,false,1900-01-01,9999-12-31
+Honduras,HND,Americas,Latin America and the Caribbean,Country,false,false,1900-01-01,9999-12-31
+Serbia,SRB,Europe,Southern Europe,Country,false,false,1900-01-01,9999-12-31
+Mongolia,MNG,Asia,Eastern Asia,Country,false,false,1900-01-01,9999-12-31
+Kiribati,KIR,Oceania,Micronesia,Country,false,false,1900-01-01,9999-12-31
+Marshall Islands,MHL,Oceania,Micronesia,Country,false,false,1900-01-01,9999-12-31
+Croatia,HRV,Europe,Southern Europe,Country,true,false,1900-01-01,2022-12-31
+Croatia,HRV,Europe,Southern Europe,Country,true,true,2023-01-01,9999-12-31
+Yemen,YEM,Asia,Western Asia,Country,false,false,1900-01-01,9999-12-31
+Senegal,SEN,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Guam,GUM,Oceania,Micronesia,Territory,false,false,1900-01-01,9999-12-31
+Reunion,REU,Africa,Sub-Saharan Africa,Territory,true,true,1900-01-01,9999-12-31
+Syria,SYR,Asia,Western Asia,Country,false,false,1900-01-01,9999-12-31
+Iraq,IRQ,Asia,Western Asia,Country,false,false,1900-01-01,9999-12-31
+Malta,MLT,Europe,Southern Europe,Country,true,true,1900-01-01,9999-12-31
+Kenya,KEN,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Luxembourg,LUX,Europe,Western Europe,Country,true,true,1900-01-01,9999-12-31
+Nicaragua,NIC,Americas,Latin America and the Caribbean,Country,false,false,1900-01-01,9999-12-31
+Wallis and Futuna,WLF,Oceania,Polynesia,Territory,false,false,1900-01-01,9999-12-31
+Belarus,BLR,Europe,Eastern Europe,Country,false,false,1900-01-01,9999-12-31
+Lebanon,LBN,Asia,Western Asia,Country,false,false,1900-01-01,9999-12-31
+Angola,AGO,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Nauru,NRU,Oceania,Micronesia,Country,false,false,1900-01-01,9999-12-31
+Tanzania,TZA,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Bolivia,BOL,Americas,Latin America and the Caribbean,Country,false,false,1900-01-01,9999-12-31
+Madagascar,MDG,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Macau (Special Administrative Region),MAC,Asia,Eastern Asia,Territory,false,false,1900-01-01,9999-12-31
+Norfolk Island,NFK,Oceania,Australia and New Zealand,Territory,false,false,1900-01-01,9999-12-31
+Iceland,ISL,Europe,Northern Europe,Country,false,false,1900-01-01,9999-12-31
+Tuvalu,TUV,Oceania,Polynesia,Country,false,false,1900-01-01,9999-12-31
+Iran,IRN,Asia,Southern Asia,Country,false,false,1900-01-01,9999-12-31
+Laos,LAO,Asia,South-eastern Asia,Country,false,false,1900-01-01,9999-12-31
+Cayman Islands,CYM,Americas,Latin America and the Caribbean,Territory,false,false,1900-01-01,9999-12-31
+Ethiopia,ETH,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Congo,COG,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Timor-Leste,TLS,Asia,South-eastern Asia,Country,false,false,1900-01-01,9999-12-31
+Guadeloupe,GLP,Americas,Latin America and the Caribbean,Territory,true,true,1900-01-01,9999-12-31
+Grenada,GRD,Americas,Latin America and the Caribbean,Country,false,false,1900-01-01,9999-12-31
+Northern Mariana Islands,MNP,Oceania,Micronesia,Territory,false,false,1900-01-01,9999-12-31
+Somalia,SOM,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Benin,BEN,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Bermuda,BMU,Americas,Northern America,Territory,false,false,1900-01-01,9999-12-31
+Mozambique,MOZ,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Kazakhstan,KAZ,Asia,Central Asia,Country,false,false,1900-01-01,9999-12-31
+Paraguay,PRY,Americas,Latin America and the Caribbean,Country,false,false,1900-01-01,9999-12-31
+"Micronesia, Federated States of",FSM,Oceania,Micronesia,Country,false,false,1900-01-01,9999-12-31
+"Congo, the Democratic Republic of the",COD,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Bosnia and Herzegovina,BIH,Europe,Southern Europe,Country,false,false,1900-01-01,9999-12-31
+St Lucia,LCA,Americas,Latin America and the Caribbean,Country,false,false,1900-01-01,9999-12-31
+Martinique,MTQ,Americas,Latin America and the Caribbean,Territory,true,true,1900-01-01,9999-12-31
+Djibouti,DJI,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Bahamas,BHS,Americas,Latin America and the Caribbean,Country,false,false,1900-01-01,9999-12-31
+Sierra Leone,SLE,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Armenia,ARM,Asia,Western Asia,Country,false,false,1900-01-01,9999-12-31
+Gabon,GAB,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Faeroe Islands,FRO,Europe,Northern Europe,Territory,false,false,1900-01-01,9999-12-31
+Antigua and Barbuda,ATG,Americas,Latin America and the Caribbean,Country,false,false,1900-01-01,9999-12-31
+Pitcairn,PCN,Oceania,Polynesia,Territory,false,false,1900-01-01,9999-12-31
+Mauritania,MRT,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Antarctica,ATA,Antarctica,Antarctica,Territory,false,false,1900-01-01,9999-12-31
+Uganda,UGA,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Tokelau,TKL,Oceania,Polynesia,Territory,false,false,1900-01-01,9999-12-31
+St Maarten (Dutch Part),SXM,Americas,Latin America and the Caribbean,Territory,false,false,1900-01-01,9999-12-31
+Equatorial Guinea,GNQ,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Christmas Island,CXR,Oceania,Australia and New Zealand,Territory,false,false,1900-01-01,9999-12-31
+Haiti,HTI,Americas,Latin America and the Caribbean,Country,false,false,1900-01-01,9999-12-31
+"Virgin Islands, British",VGB,Americas,Latin America and the Caribbean,Territory,false,false,1900-01-01,9999-12-31
+Liberia,LBR,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Seychelles,SYC,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Guinea,GIN,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Zimbabwe,ZWE,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Liechtenstein,LIE,Europe,Western Europe,Country,false,false,1900-01-01,9999-12-31
+Mali,MLI,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+St Vincent and the Grenadines,VCT,Americas,Latin America and the Caribbean,Country,false,false,1900-01-01,9999-12-31
+Aruba,ABW,Americas,Latin America and the Caribbean,Territory,false,false,1900-01-01,9999-12-31
+Moldova,MDA,Europe,Eastern Europe,Country,false,false,1900-01-01,9999-12-31
+Uzbekistan,UZB,Asia,Central Asia,Country,false,false,1900-01-01,9999-12-31
+Burkina Faso,BFA,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Gibraltar,GIB,Europe,Southern Europe,Territory,false,false,1900-01-01,9999-12-31
+Palau,PLW,Oceania,Micronesia,Country,false,false,1900-01-01,9999-12-31
+Belize,BLZ,Americas,Latin America and the Caribbean,Country,false,false,1900-01-01,9999-12-31
+Venezuela,VEN,Americas,Latin America and the Caribbean,Country,false,false,1900-01-01,9999-12-31
+Albania,ALB,Europe,Southern Europe,Country,false,false,1900-01-01,9999-12-31
+North Macedonia,MKD,Europe,Southern Europe,Country,false,false,1900-01-01,9999-12-31
+Anguilla,AIA,Americas,Latin America and the Caribbean,Territory,false,false,1900-01-01,9999-12-31
+Curacao,CUW,Americas,Latin America and the Caribbean,Territory,false,false,1900-01-01,9999-12-31
+Namibia,NAM,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Montenegro,MNE,Europe,Southern Europe,Country,false,false,1900-01-01,9999-12-31
+Suriname,SUR,Americas,Latin America and the Caribbean,Country,false,false,1900-01-01,9999-12-31
+Mayotte,MYT,Africa,Sub-Saharan Africa,Territory,true,true,1900-01-01,9999-12-31
+Kyrgyzstan,KGZ,Asia,Central Asia,Country,false,false,1900-01-01,9999-12-31
+Zambia,ZMB,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Gambia,GMB,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Sao Tome and Principe,STP,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+"Virgin Islands, United States",VIR,Americas,Latin America and the Caribbean,Territory,false,false,1900-01-01,9999-12-31
+Rwanda,RWA,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Falkland Islands,FLK,Americas,Latin America and the Caribbean,Territory,false,false,1900-01-01,9999-12-31
+French Guiana,GUF,Americas,Latin America and the Caribbean,Territory,true,true,1900-01-01,9999-12-31
+Niger,NER,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Lesotho,LSO,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Monaco,MCO,Europe,Western Europe,Country,false,true,1900-01-01,9999-12-31
+Botswana,BWA,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Comoros,COM,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Turks and Caicos Islands,TCA,Americas,Latin America and the Caribbean,Territory,false,false,1900-01-01,9999-12-31
+Greenland,GRL,Americas,Northern America,Territory,false,false,1900-01-01,9999-12-31
+Bhutan,BTN,Asia,Southern Asia,Country,false,false,1900-01-01,9999-12-31
+Afghanistan,AFG,Asia,Southern Asia,Country,false,false,1900-01-01,9999-12-31
+Eswatini,SWZ,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+San Marino,SMR,Europe,Southern Europe,Country,false,true,1900-01-01,9999-12-31
+Central African Republic,CAF,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+St Helena,SHN,Africa,Sub-Saharan Africa,Territory,false,false,1900-01-01,9999-12-31
+Burundi,BDI,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+St Kitts and Nevis,KNA,Americas,Latin America and the Caribbean,Country,false,false,1900-01-01,9999-12-31
+Malawi,MWI,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Cocos (Keeling) Islands,CCK,Oceania,Australia and New Zealand,Territory,false,false,1900-01-01,9999-12-31
+Tajikistan,TJK,Asia,Central Asia,Country,false,false,1900-01-01,9999-12-31
+Eritrea,ERI,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Cabo Verde,CPV,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Andorra,AND,Europe,Southern Europe,Country,false,true,1900-01-01,9999-12-31
+Dominica,DMA,Americas,Latin America and the Caribbean,Country,false,false,1900-01-01,9999-12-31
+South Sudan,SSD,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Chad,TCD,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Gaza Strip/Palestine/West Bank,PSE,Asia,Western Asia,Territory,false,false,1900-01-01,9999-12-31
+United States Minor Outlying Islands,UMI,Oceania,Micronesia,Territory,false,false,1900-01-01,9999-12-31
+British Indian Ocean Territory,IOT,Africa,Sub-Saharan Africa,Territory,false,false,1900-01-01,9999-12-31
+French Southern Territories,ATF,Antarctica,Antarctica,Territory,false,false,1900-01-01,9999-12-31
+St Pierre and Miquelon,SPM,Americas,Northern America,Territory,false,false,1900-01-01,9999-12-31
+South Georgia and the South Sandwich Islands,SGS,Antarctica,Antarctica,Territory,false,false,1900-01-01,9999-12-31
+Montserrat,MSR,Americas,Latin America and the Caribbean,Territory,false,false,1900-01-01,9999-12-31
+Guinea-Bissau,GNB,Africa,Sub-Saharan Africa,Country,false,false,1900-01-01,9999-12-31
+Turkmenistan,TKM,Asia,Central Asia,Country,false,false,1900-01-01,9999-12-31
+Western Sahara,ESH,Africa,Northern Africa,Territory,false,false,1900-01-01,9999-12-31
