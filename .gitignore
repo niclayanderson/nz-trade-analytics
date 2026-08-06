@@ -14,6 +14,10 @@ data/
 *.zip
 *.csv.gz
 
+# Exception: the sampled CI fixtures are small, deliberate and must be in the
+# repo so a clean clone builds green without downloading from Stats NZ.
+!tests/fixtures/*.zip
+
 # --- dbt ---
 target/
 dbt_packages/
