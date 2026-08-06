@@ -1,0 +1,103 @@
+{
+    "name": "PL_Ingest_StatsNZ_OMT",
+    "type": "Microsoft.DataFactory/factories/pipelines",
+    "properties": {
+        "description": "Land Stats NZ overseas merchandise trade extracts into ADLS. Replaces ingestion/extract_stats_nz.py; the landed layout and the per-year idempotency contract are identical, so load_duckdb.py and the Snowflake COPY INTO work against either producer. One flat ForEach over an explicit year/direction work list: Data Factory does not allow a ForEach inside a ForEach, and the alternatives (a child pipeline invoked per year, or building the cross product in an expression) both add a moving part to save typing out ten entries.",
+        "annotations": ["ingestion", "phase-3"],
+        "parameters": {
+            "extracts": {
+                "type": "array",
+                "defaultValue": [
+                    { "year": "2020", "direction": "Exports" },
+                    { "year": "2020", "direction": "Imports" },
+                    { "year": "2021", "direction": "Exports" },
+                    { "year": "2021", "direction": "Imports" },
+                    { "year": "2022", "direction": "Exports" },
+                    { "year": "2022", "direction": "Imports" },
+                    { "year": "2023", "direction": "Exports" },
+                    { "year": "2023", "direction": "Imports" },
+                    { "year": "2024", "direction": "Exports" },
+                    { "year": "2024", "direction": "Imports" }
+                ]
+            }
+        },
+        "activities": [
+            {
+                "name": "ForEachExtract",
+                "type": "ForEach",
+                "dependsOn": [],
+                "userProperties": [],
+                "typeProperties": {
+                    "items": {
+                        "value": "@pipeline().parameters.extracts",
+                        "type": "Expression"
+                    },
+                    "isSequential": false,
+                    "batchCount": 4,
+                    "activities": [
+                        {
+                            "name": "CopyTradeExtract",
+                            "description": "Byte-for-byte copy. The User-Agent header is required, not cosmetic: www3.stats.govt.nz sits behind a WAF that returns 403 to non-browser agents, which is the first thing this pipeline hits without it.",
+                            "type": "Copy",
+                            "dependsOn": [],
+                            "policy": {
+                                "timeout": "0.00:20:00",
+                                "retry": 3,
+                                "retryIntervalInSeconds": 60,
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "source": {
+                                    "type": "BinarySource",
+                                    "storeSettings": {
+                                        "type": "HttpReadSettings",
+                                        "requestMethod": "GET",
+                                        "additionalHeaders": "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+                                        "requestTimeout": "00:10:00"
+                                    }
+                                },
+                                "sink": {
+                                    "type": "BinarySink",
+                                    "storeSettings": {
+                                        "type": "AzureBlobFSWriteSettings",
+                                        "copyBehavior": "PreserveHierarchy"
+                                    }
+                                },
+                                "enableStaging": false,
+                                "validateDataConsistency": true
+                            },
+                            "inputs": [
+                                {
+                                    "referenceName": "DS_StatsNZ_TradeZip",
+                                    "type": "DatasetReference",
+                                    "parameters": {
+                                        "year": { "value": "@item().year", "type": "Expression" },
+                                        "direction": { "value": "@item().direction", "type": "Expression" }
+                                    }
+                                }
+                            ],
+                            "outputs": [
+                                {
+                                    "referenceName": "DS_Landing_TradeZip",
+                                    "type": "DatasetReference",
+                                    "parameters": {
+                                        "year": { "value": "@item().year", "type": "Expression" },
+                                        "direction": { "value": "@item().direction", "type": "Expression" }
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            }
+        ],
+        "policy": {
+            "elapsedTimeMetric": {}
+        },
+        "folder": {
+            "name": "ingestion"
+        }
+    }
+}
