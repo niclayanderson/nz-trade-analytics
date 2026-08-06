@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: int_trade__directions_unioned
+    description: >
+      Exports and imports on one grain and one measure set, with trade_direction
+      as a degenerate dimension. Ephemeral: it exists to feed the marts, not to
+      be queried.
+    columns:
+      - name: trade_direction
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Export", "Import"]
+      - name: value_nzd
+        description: Export FOB or import VFD — the comparable goods valuation.
+        data_tests:
+          - not_null
+
+  - name: int_commodity__hs_hierarchy
+    description: >
+      HS10 codes flattened to chapter / heading / subheading, with chapter and
+      section names from seed_hs_chapters and heading labels derived only where
+      every leaf beneath the heading agrees.
+    columns:
+      - name: hs_code
+        data_tests:
+          - unique
+          - not_null
+
+  - name: int_country__scd_versions
+    description: >
+      Every partner country observed in trade data, joined to its curated
+      attribute versions. Partners with no curated row get one open-ended
+      'Unclassified' version so no fact row can be lost to a reference gap.
+    columns:
+      - name: country_name
+        data_tests:
+          - not_null
