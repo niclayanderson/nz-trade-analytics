@@ -1,0 +1,35 @@
+# --- Secrets: never commit. See README "Secrets hygiene". ---
+profiles.yml
+.env
+*.env
+!.env.example
+*.pem
+*.key
+credentials.json
+
+# --- Data: regenerate with `python ingestion/extract_stats_nz.py` ---
+data/
+*.duckdb
+*.duckdb.wal
+*.zip
+*.csv.gz
+
+# --- dbt ---
+target/
+dbt_packages/
+logs/
+.user.yml
+
+# --- Python ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
