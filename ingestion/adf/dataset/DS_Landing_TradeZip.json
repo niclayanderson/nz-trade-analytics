@@ -1,0 +1,31 @@
+{
+    "name": "DS_Landing_TradeZip",
+    "type": "Microsoft.DataFactory/factories/datasets",
+    "properties": {
+        "description": "Landing zone target. Partitioned by year so a single year can be reloaded after a Stats NZ revision without touching the others — the same idempotency contract ingestion/load_duckdb.py holds.",
+        "linkedServiceName": {
+            "referenceName": "LS_AzureDataLakeStorage",
+            "type": "LinkedServiceReference"
+        },
+        "parameters": {
+            "year": { "type": "string" },
+            "direction": { "type": "string" }
+        },
+        "annotations": ["ingestion", "landing"],
+        "type": "Binary",
+        "typeProperties": {
+            "location": {
+                "type": "AzureBlobFSLocation",
+                "fileSystem": "raw",
+                "folderPath": {
+                    "value": "@concat('stats-nz/omt/year=', dataset().year)",
+                    "type": "Expression"
+                },
+                "fileName": {
+                    "value": "@concat(dataset().year, '_', dataset().direction, '_HS10_by_Country.zip')",
+                    "type": "Expression"
+                }
+            }
+        }
+    }
+}

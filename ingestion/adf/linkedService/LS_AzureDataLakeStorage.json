@@ -1,0 +1,20 @@
+{
+    "name": "LS_AzureDataLakeStorage",
+    "type": "Microsoft.DataFactory/factories/linkedservices",
+    "properties": {
+        "description": "ADLS Gen2 landing zone. Authenticates with the factory's system-assigned managed identity; the Key Vault reference below is the fallback for local/dev runs that cannot use MSI.",
+        "annotations": ["ingestion", "landing"],
+        "type": "AzureBlobFS",
+        "typeProperties": {
+            "url": "https://stnztradelanding.dfs.core.windows.net",
+            "accountKey": {
+                "type": "AzureKeyVaultSecret",
+                "store": {
+                    "referenceName": "LS_AzureKeyVault",
+                    "type": "LinkedServiceReference"
+                },
+                "secretName": "adls-account-key"
+            }
+        }
+    }
+}

@@ -1,0 +1,26 @@
+{
+    "name": "DS_StatsNZ_TradeZip",
+    "type": "Microsoft.DataFactory/factories/datasets",
+    "properties": {
+        "description": "One annual Stats NZ extract, addressed by year and direction. Binary rather than DelimitedText: the pipeline's job is to land the file byte-for-byte, and parsing it here would put schema knowledge in two places.",
+        "linkedServiceName": {
+            "referenceName": "LS_StatsNZ_Http",
+            "type": "LinkedServiceReference"
+        },
+        "parameters": {
+            "year": { "type": "string" },
+            "direction": { "type": "string" }
+        },
+        "annotations": ["ingestion", "source"],
+        "type": "Binary",
+        "typeProperties": {
+            "location": {
+                "type": "HttpServerLocation",
+                "relativeUrl": {
+                    "value": "@concat('HS10_by_Country/', dataset().year, '_', dataset().direction, '_HS10_by_Country.zip')",
+                    "type": "Expression"
+                }
+            }
+        }
+    }
+}
