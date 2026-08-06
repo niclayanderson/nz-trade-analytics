@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: agg_trade_monthly_partner
+    description: >
+      Monthly trade value by partner country, HS section and direction. Rolls
+      the fact up by roughly three orders of magnitude; see the README
+      performance section for the measured effect.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - month_start_date
+              - trade_direction
+              - country_key
+              - hs_section_code
+    columns:
+      - name: country_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_country')
+                field: country_key
+      - name: value_nzd
+        data_tests:
+          - not_null
+      - name: source_line_count
+        description: Fact rows behind each aggregate row — the rollup factor, per row.
+        data_tests:
+          - not_null
