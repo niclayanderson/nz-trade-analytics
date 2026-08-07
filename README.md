@@ -340,7 +340,7 @@ than one that has done less.
 | DuckDB warehouse, 4.66M fact rows | **Run.** |
 | dbt models, 85 tests | **Run and green.** `PASS=93 WARN=1 ERROR=0`. |
 | Performance benchmarks | **Run.** Reproducible via `analysis/benchmark_duckdb.py`. |
-| GitHub Actions CI | **Authored.** Runs on first push; verified locally against the same fixtures and commands. |
+| GitHub Actions CI | **Running and enforced.** Green on every run. `main` is protected: `build and test (DuckDB)` is a required check, branches must be up to date before merging, and the rule applies to administrators — so a red build blocks the merge rather than merely reporting it. |
 | Snowflake DDL + dual target | **Scripted, not executed.** No trial provisioned. `dbt parse --target snowflake` resolves the project; `dbt compile` needs a live connection, so "valid Snowflake SQL" is reasoned, not tested. See [`snowflake/README.md`](snowflake/README.md). |
 | Azure Data Factory pipeline | **Authored, not deployed.** No factory provisioned. See [`ingestion/adf/README.md`](ingestion/adf/README.md). |
 
