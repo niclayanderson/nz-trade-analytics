@@ -3,5 +3,11 @@ dbt-duckdb==1.10.1
 # Not used by CI, which builds on DuckDB. Present so `dbt parse --target
 # snowflake` can verify the project resolves for both adapters.
 dbt-snowflake==1.12.0
+# Both arrive transitively with dbt-snowflake, but ingestion/load_snowflake.py
+# imports them directly — so they are declared rather than relied on. Pinned to
+# the versions dbt-snowflake resolves to, so nothing is forced to downgrade.
+# `cryptography` is used only for key-pair authentication, which is the default.
+snowflake-connector-python==4.7.1
+cryptography==50.0.0
 duckdb==1.4.4
 requests==2.32.5
