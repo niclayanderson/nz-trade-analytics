@@ -34,16 +34,49 @@ Run in order, as `ACCOUNTADMIN`, in a Snowflake worksheet or `snowsql`:
 | `setup/01_account_objects.sql` | Warehouses, database, schemas |
 | `setup/02_roles_and_grants.sql` | `loader` / `transformer` / `reporter` roles |
 | `setup/03_raw_tables_and_stage.sql` | File format, stage, raw landing tables |
-| `setup/04_load_raw.sql` | `COPY INTO` per year, idempotent |
+| `setup/04_load_raw.sql` | Manual `COPY INTO` per year, idempotent |
 
-Then, from `transform/`:
+Then set up key-pair authentication — Snowflake is retiring single-factor
+password sign-in for programmatic access, so a password is a credential with an
+expiry date on it:
 
 ```bash
-dbt build --target snowflake
+openssl genrsa 2048 | openssl pkcs8 -topk8 -inform PEM -out ~/.ssh/snowflake_key.p8
+openssl rsa -in ~/.ssh/snowflake_key.p8 -pubout -out ~/.ssh/snowflake_key.pub
 ```
 
-Credentials come from the environment — see `transform/profiles.example.yml`.
-Nothing in this repository contains one.
+Register the public key (header and footer stripped, newlines removed) as
+`ACCOUNTADMIN`:
+
+```sql
+alter user <user> set rsa_public_key='MIIBIjANBgkq...';
+```
+
+Export the connection settings, then load and build:
+
+```bash
+export SNOWFLAKE_ACCOUNT=<org>-<account>
+export SNOWFLAKE_USER=<user>
+export SNOWFLAKE_PRIVATE_KEY_PATH=~/.ssh/snowflake_key.p8
+
+python ingestion/load_snowflake.py          # unpack, PUT, COPY INTO
+cd transform && dbt build --target snowflake
+```
+
+Credentials come from the environment only. Nothing in this repository contains
+one, and the private key never enters it.
+
+### The ZIP trap
+
+`COPY INTO` cannot read the downloaded `.zip` files. Snowflake's `COMPRESSION`
+options are codecs — GZIP, BZ2, BROTLI, ZSTD, DEFLATE — and a ZIP is an archive
+container, not a codec. The extracts must be unpacked before they reach the
+stage. `PUT` then gzips on upload by default, so the CSV lands as `.csv.gz` and
+`compression = auto` reads it back.
+
+`ingestion/load_snowflake.py` handles this. It is the Snowflake counterpart of
+`load_duckdb.py` and keeps the same per-year delete-then-insert contract, so a
+revised year can be reloaded in isolation.
 
 ## Why the setup is scripted at all
 

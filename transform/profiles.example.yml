@@ -17,7 +17,31 @@ nz_trade:
       schema: main
       threads: 4
 
+    # Key-pair authentication, not a password. Snowflake is retiring
+    # single-factor password sign-in for programmatic access, so a password in
+    # this file is a credential that will stop working. The private key stays on
+    # disk outside the repository and only its path is referenced here.
+    #
+    #   openssl genrsa 2048 | openssl pkcs8 -topk8 -inform PEM -out ~/.ssh/snowflake_key.p8
+    #   openssl rsa -in ~/.ssh/snowflake_key.p8 -pubout -out ~/.ssh/snowflake_key.pub
+    #   -- then in Snowflake, as ACCOUNTADMIN:
+    #   ALTER USER <user> SET RSA_PUBLIC_KEY='<contents of .pub, header/footer stripped>';
     snowflake:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT', 'not-set') }}"
+      user: "{{ env_var('SNOWFLAKE_USER', 'not-set') }}"
+      private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH', 'not-set') }}"
+      private_key_passphrase: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PASSPHRASE', '') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE', 'TRANSFORMER') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'TRANSFORMING_WH') }}"
+      database: "{{ env_var('SNOWFLAKE_DATABASE', 'NZ_TRADE') }}"
+      schema: "{{ env_var('SNOWFLAKE_SCHEMA', 'MARTS') }}"
+      threads: 8
+
+    # Fallback for accounts that still permit password sign-in. Kept separate
+    # rather than commented into the target above, so there is no way to end up
+    # authenticating by password while believing you are using a key.
+    snowflake_password_auth:
       type: snowflake
       account: "{{ env_var('SNOWFLAKE_ACCOUNT', 'not-set') }}"
       user: "{{ env_var('SNOWFLAKE_USER', 'not-set') }}"
@@ -25,5 +49,5 @@ nz_trade:
       role: "{{ env_var('SNOWFLAKE_ROLE', 'TRANSFORMER') }}"
       warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'TRANSFORMING_WH') }}"
       database: "{{ env_var('SNOWFLAKE_DATABASE', 'NZ_TRADE') }}"
-      schema: "{{ env_var('SNOWFLAKE_SCHEMA', 'ANALYTICS') }}"
+      schema: "{{ env_var('SNOWFLAKE_SCHEMA', 'MARTS') }}"
       threads: 8
