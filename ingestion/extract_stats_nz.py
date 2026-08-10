@@ -111,11 +111,21 @@ def main(argv: list[str] | None = None) -> int:
 
     args.dest.mkdir(parents=True, exist_ok=True)
 
-    entries = []
+    downloaded = {}
     for year in range(args.start_year, args.end_year + 1):
         print(f"{year}:")
         for direction in DIRECTIONS:
-            entries.append(download(year, direction, args.dest, args.force))
+            entry = download(year, direction, args.dest, args.force)
+            downloaded[entry["file"]] = entry
+
+    # The manifest describes everything in the directory, not just this run's
+    # year range. Otherwise extending the range in a second invocation would
+    # silently drop the years fetched by the first one from the manifest, and
+    # the loaders — which read the manifest, not the directory — would quietly
+    # stop loading them.
+    entries = []
+    for archive in sorted(args.dest.glob("*_HS10_by_Country.zip")):
+        entries.append(downloaded.get(archive.name) or manifest_entry(archive, url=None))
 
     manifest = args.dest / "_manifest.json"
     manifest.write_text(
