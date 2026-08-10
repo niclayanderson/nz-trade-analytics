@@ -1,25 +1,44 @@
 # Snowflake target
 
-## Status: scripted, not yet executed
+## Status: executed
 
-These scripts are written and reviewed but have **not been run against a live
-account**, because no Snowflake trial is currently provisioned. Nothing in this
-directory should be read as a record of something that ran.
+These scripts have been run against a live Snowflake trial. The account was
+built from them, 9,372,181 raw rows were loaded, and `dbt build --target
+snowflake` returned `PASS=93 WARN=1 ERROR=0` — the same result as DuckDB, with
+the six headline aggregates verified identical to the dollar (see the root
+README).
 
-What *is* verified is the thing the Snowflake work depends on: every dbt model
-in `transform/` parses and resolves against the Snowflake adapter from the same
-source, with no adapter-specific SQL outside `macros/parse_yyyymm.sql`. CI
-proves the models build and pass their tests on DuckDB, and
+### What running it actually caught
 
-```bash
-dbt parse --target snowflake
-```
+Three defects that no amount of offline checking had found. Worth recording,
+because they are the argument for executing rather than asserting:
 
-proves the whole project resolves for the Snowflake adapter without a
-connection. Note the limit of that claim: `dbt parse` validates the DAG, configs
-and macro dispatch, but it does not render model SQL. `dbt compile` would, and
-it requires a live connection — so until a trial exists, "the SQL is valid
-Snowflake SQL" is a reasoned expectation, not a tested fact.
+1. **`COPY INTO` cannot read a ZIP.** `COMPRESSION` accepts codecs — GZIP, BZ2,
+   BROTLI, ZSTD, DEFLATE — and a ZIP is an archive container. The original
+   scripts staged the downloaded `.zip` and would have failed on the first run.
+2. **A quoted identifier broke the dual-target claim.** Staging referenced
+   `"Export_FOB"`. DuckDB keeps the mixed case; Snowflake folds unquoted DDL
+   names to `EXPORT_FOB`, so the quoted reference resolved on one and failed on
+   the other.
+3. **`TRANSFORMER` lacked `CREATE SCHEMA`.** dbt issues `create schema if not
+   exists` before building even when the schema is already there, and that needs
+   the privilege regardless of whether it creates anything.
+
+`dbt parse --target snowflake` passed throughout all three. Parsing validates
+the DAG, configs and macro dispatch — it does not render model SQL and it does
+not connect. "It parses for both adapters" was never the same claim as "it runs
+on both", and the gap between those two was exactly three bugs wide.
+
+### Not used: dbt Projects on Snowflake
+
+Evaluated and ruled out. It would have been the more current approach — Snowflake
+hosting the dbt project directly from the Git repo, with scheduling included —
+and the project is compatible: Snowflake's runtime tops out at dbt Core 1.11.11,
+and this project builds green on 1.11.11 as well as 1.12.
+
+The blocker is that the trial cannot create the API integration that a Git
+repository object requires. Local `dbt build --target snowflake` reaches the same
+warehouse and is what the numbers come from.
 
 The measured performance results in the root README are DuckDB results and are
 labelled as such. When a trial is provisioned, the Snowflake numbers go in a

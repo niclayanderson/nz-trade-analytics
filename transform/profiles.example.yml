@@ -31,7 +31,28 @@ nz_trade:
       account: "{{ env_var('SNOWFLAKE_ACCOUNT', 'not-set') }}"
       user: "{{ env_var('SNOWFLAKE_USER', 'not-set') }}"
       private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH', 'not-set') }}"
-      private_key_passphrase: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PASSPHRASE', '') }}"
+      # No private_key_passphrase here, deliberately. An empty-string passphrase
+      # is not the same as no passphrase: dbt hands '' to the connector, which
+      # tries to decrypt an unencrypted key with it and fails with "Incorrect
+      # username or password" — an error that sends you looking at the username.
+      # Encrypted keys use the snowflake_encrypted_key target below.
+      #
+      # A conditional would be neater than a second target, but profiles.yml is
+      # parsed as YAML before Jinja is applied to the values, so a {% if %} at
+      # the key level is a YAML syntax error rather than a condition.
+      role: "{{ env_var('SNOWFLAKE_ROLE', 'TRANSFORMER') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'TRANSFORMING_WH') }}"
+      database: "{{ env_var('SNOWFLAKE_DATABASE', 'NZ_TRADE') }}"
+      schema: "{{ env_var('SNOWFLAKE_SCHEMA', 'MARTS') }}"
+      threads: 8
+
+    # Same as `snowflake`, for a passphrase-protected private key.
+    snowflake_encrypted_key:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT', 'not-set') }}"
+      user: "{{ env_var('SNOWFLAKE_USER', 'not-set') }}"
+      private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH', 'not-set') }}"
+      private_key_passphrase: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PASSPHRASE', 'not-set') }}"
       role: "{{ env_var('SNOWFLAKE_ROLE', 'TRANSFORMER') }}"
       warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'TRANSFORMING_WH') }}"
       database: "{{ env_var('SNOWFLAKE_DATABASE', 'NZ_TRADE') }}"

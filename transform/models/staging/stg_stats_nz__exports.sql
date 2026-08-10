@@ -27,13 +27,18 @@ renamed as (
         nullif(trim(uom), '')                       as unit_of_measure,
         trim(status)                                as revision_status,
 
-        -- measures, NZD
-        "Export_FOB"                                as export_value_fob_nzd,
-        "Re_export_FOB"                             as re_export_value_fob_nzd,
-        "total_export_FOB"                          as total_export_value_fob_nzd,
-        "Export_Qty"                                as export_quantity,
-        "Re_export_Qty"                             as re_export_quantity,
-        "total_export_qty"                          as total_export_quantity,
+        -- Measures, NZD. Deliberately unquoted despite the mixed-case source
+        -- column names: quoting makes the identifier case-sensitive, and the
+        -- two warehouses then disagree about what it refers to. DuckDB keeps
+        -- "Export_FOB" as written, Snowflake folds the unquoted DDL name to
+        -- EXPORT_FOB, and a quoted reference resolves in the first and fails in
+        -- the second. Unquoted, both match case-insensitively.
+        Export_FOB                                  as export_value_fob_nzd,
+        Re_export_FOB                               as re_export_value_fob_nzd,
+        total_export_FOB                            as total_export_value_fob_nzd,
+        Export_Qty                                  as export_quantity,
+        Re_export_Qty                               as re_export_quantity,
+        total_export_qty                            as total_export_quantity,
 
         -- ingestion metadata
         _source_year                                as source_year,
