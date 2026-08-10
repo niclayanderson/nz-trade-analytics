@@ -31,9 +31,14 @@ create file format if not exists omt_csv
 -- Internal stage for the local/CLI path. In Phase 3 Azure Data Factory writes
 -- to blob storage instead and this becomes an external stage; the COPY INTO
 -- statements below are unchanged either way.
+--
+-- Note what is staged: the *unpacked* CSV, not the downloaded .zip. Snowflake's
+-- COMPRESSION options are codecs (GZIP, BZ2, BROTLI, ZSTD, DEFLATE) — a ZIP is
+-- an archive container and COPY INTO will not open one. PUT gzips on upload by
+-- default, so the CSV lands here as .csv.gz and `compression = auto` reads it.
 create stage if not exists omt_stage
     file_format = omt_csv
-    comment     = 'PUT target for ingestion/extract_stats_nz.py output.';
+    comment     = 'PUT target for unpacked Stats NZ CSVs. Not the .zip archives.';
 
 -- ---------------------------------------------------------------------------
 -- Raw tables

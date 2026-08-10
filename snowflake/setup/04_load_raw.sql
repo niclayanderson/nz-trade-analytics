@@ -6,10 +6,16 @@
     on, because it expires after 64 days and would silently stop protecting a
     reload after that.
 
-    Before running, upload the extracts produced by
-    ingestion/extract_stats_nz.py:
+    Prefer ingestion/load_snowflake.py, which does the unpack, PUT and COPY in
+    one pass over the manifest. This script is the manual equivalent, kept
+    because a reviewer should be able to read the load as SQL.
 
-        snowsql -q "PUT file://data/raw/*.zip @nz_trade.raw.omt_stage AUTO_COMPRESS=FALSE"
+    COPY INTO cannot read a ZIP: Snowflake's COMPRESSION options are codecs
+    (GZIP, BZ2, BROTLI, ZSTD, DEFLATE), and a ZIP is an archive container. Unpack
+    first, then PUT the CSV — PUT gzips on upload, so it lands as .csv.gz:
+
+        unzip -o data/raw/2024_Exports_HS10_by_Country.zip -d data/interim
+        snowsql -q "PUT file://data/interim/2024_Exports_HS10_by_Country.csv @nz_trade.raw.omt_stage OVERWRITE=TRUE"
 
     Set the year being loaded, then run the two COPY blocks.
 */
@@ -43,7 +49,7 @@ from (
         current_timestamp()
     from @omt_stage
 )
-pattern = '.*' || $load_year || '_Exports_HS10_by_Country[.]zip'
+pattern = '.*' || $load_year || '_Exports_HS10_by_Country[.]csv[.]gz'
 file_format = (format_name = omt_csv)
 on_error = abort_statement;
 
@@ -71,7 +77,7 @@ from (
         current_timestamp()
     from @omt_stage
 )
-pattern = '.*' || $load_year || '_Imports_HS10_by_Country[.]zip'
+pattern = '.*' || $load_year || '_Imports_HS10_by_Country[.]csv[.]gz'
 file_format = (format_name = omt_csv)
 on_error = abort_statement;
 
