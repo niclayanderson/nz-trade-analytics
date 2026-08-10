@@ -1,21 +1,27 @@
 /*
     Snowflake performance levers.
 
-    NOT YET EXECUTED — see snowflake/README.md. This file records the intended
-    Phase 2 experiments and the measurement method, so that running them is a
-    matter of executing a script rather than re-deriving an approach. The
-    measured DuckDB equivalents are in the root README.
+    The SQL form of the experiments in analysis/benchmark_snowflake.py, kept so
+    the method is readable without running Python. The measured results are in
+    docs/performance-snowflake.md and the root README.
 
-    Method for each experiment: cold-start the warehouse, run the query three
-    times, take the median of TOTAL_ELAPSED_TIME and PARTITIONS_SCANNED from
-    ACCOUNT_USAGE.QUERY_HISTORY, change one thing, repeat. Partitions scanned
-    matters more than wall clock on a shared trial account, because it is the
-    number that does not move when someone else's workload does.
+    Prefer the Python harness for actual measurement: it alternates the two arms,
+    discards a warm-up, takes medians, asserts both arms return the same rows,
+    and — the part that is easy to forget here — disables the result cache.
+
+    Partitions scanned matters more than wall clock on a shared trial account,
+    because it is the number that does not move when someone else's workload
+    does. Read it from GET_QUERY_OPERATOR_STATS, not ACCOUNT_USAGE.QUERY_HISTORY:
+    the latter lags up to 45 minutes and will report the previous run.
 */
 
 use role transformer;
 use database nz_trade;
 use warehouse transforming_wh;
+
+-- Without this every repeat after the first is served from the result cache in
+-- a few milliseconds, and the benchmark measures the cache.
+alter session set use_cached_result = false;
 
 -- ---------------------------------------------------------------------------
 -- 1. Clustering the fact
@@ -47,11 +53,10 @@ select
 -- ---------------------------------------------------------------------------
 -- 2. Warehouse sizing
 -- ---------------------------------------------------------------------------
--- The question is not "is XL faster" — it is whether XL is faster by more than
--- the 8x credit multiplier, which for a 4.7M row fact it is very unlikely to
--- be. The expected result is that XSMALL is correct and that the larger sizes
--- buy nothing; that is a result worth measuring and recording rather than
--- assuming in either direction.
+-- Measured result: SMALL is 1.3x faster than XSMALL for 2x the credits, and
+-- scans the identical 27 micro-partitions. Sublinear, so it is a straight loss;
+-- a larger warehouse adds parallelism, not pruning, and this query is not
+-- parallelism-bound. XSMALL stays.
 
 alter warehouse transforming_wh set warehouse_size = small;
 -- ... rerun the baseline query ...
@@ -76,15 +81,15 @@ limit 20;
 -- ---------------------------------------------------------------------------
 -- Measurement
 -- ---------------------------------------------------------------------------
-select
-    query_id,
-    left(query_text, 80)      as query_text,
-    warehouse_size,
-    total_elapsed_time / 1000 as elapsed_seconds,
-    partitions_scanned,
-    partitions_total,
-    bytes_scanned
-from snowflake.account_usage.query_history
-where warehouse_name = 'TRANSFORMING_WH'
-  and start_time > dateadd(hour, -2, current_timestamp())
+-- Elapsed time, real-time (ACCOUNT_USAGE lags up to 45 minutes).
+select query_id, left(query_text, 80) as query_text,
+       total_elapsed_time / 1000 as elapsed_seconds, bytes_scanned
+from table(information_schema.query_history_by_session(result_limit => 50))
 order by start_time desc;
+
+-- Micro-partition pruning for one query. Note the column is
+-- OPERATOR_STATISTICS, and the counts hang off the TableScan operators.
+select sum(operator_statistics:pruning:partitions_scanned::int) as partitions_scanned,
+       sum(operator_statistics:pruning:partitions_total::int)   as partitions_total
+from table(get_query_operator_stats('<query_id>'))
+where operator_type = 'TableScan';
