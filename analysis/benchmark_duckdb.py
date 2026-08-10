@@ -78,14 +78,14 @@ def build_variant_tables(con: duckdb.DuckDBPyConnection) -> None:
     # by direction and only incidentally ordered by month.
     con.execute(f"""
         create or replace table {BENCH_SCHEMA}.fct_natural_order as
-        select * from main_marts.fct_trade_transactions
+        select * from marts.fct_trade_transactions
     """)
 
     # Same rows, ordered so that DuckDB's per-row-group min/max statistics can
     # exclude row groups that cannot contain a month being filtered for.
     con.execute(f"""
         create or replace table {BENCH_SCHEMA}.fct_month_sorted as
-        select * from main_marts.fct_trade_transactions
+        select * from marts.fct_trade_transactions
         order by month_start_date, country_key
     """)
 
@@ -95,7 +95,7 @@ def build_variant_tables(con: duckdb.DuckDBPyConnection) -> None:
     # already capturing the benefit.
     con.execute(f"""
         create or replace table {BENCH_SCHEMA}.fct_shuffled as
-        select * from main_marts.fct_trade_transactions
+        select * from marts.fct_trade_transactions
         order by hash(trade_transaction_key)
     """)
 
@@ -119,9 +119,9 @@ def partner_section_rollup(relation: str, join_dims: bool) -> str:
                 sum(fct.trade_balance_nzd) as balance_nzd,
                 count(*)                as line_count
             from {relation} as fct
-            join main_marts.dim_country as dim_country
+            join marts.dim_country as dim_country
               on fct.country_key = dim_country.country_key
-            join main_marts.dim_commodity as dim_commodity
+            join marts.dim_commodity as dim_commodity
               on fct.commodity_key = dim_commodity.commodity_key
             group by 1, 2, 3
             order by value_nzd desc
@@ -143,9 +143,9 @@ def partner_section_rollup(relation: str, join_dims: bool) -> str:
 def single_month_scan(relation: str) -> str:
     """Highly selective month filter — the case row-group pruning exists for.
 
-    One month out of sixty. If physical ordering matters anywhere it matters
-    here, because a sorted table can discard 59/60ths of its row groups on the
-    min/max statistics alone.
+    One month out of 120. If physical ordering matters anywhere it matters
+    here, because a sorted table can discard 119/120ths of its row groups on
+    the min/max statistics alone.
     """
     return f"""
         select
@@ -172,7 +172,7 @@ def experiments(con: duckdb.DuckDBPyConnection, repeats: int) -> list[dict]:
                 f"{BENCH_SCHEMA}.fct_natural_order", join_dims=True
             ),
             "after": partner_section_rollup(
-                "main_marts.agg_trade_monthly_partner", join_dims=False
+                "marts.agg_trade_monthly_partner", join_dims=False
             ),
         },
         repeats,
@@ -234,8 +234,8 @@ def experiments(con: duckdb.DuckDBPyConnection, repeats: int) -> list[dict]:
             dim_country.country_name,
             dim_country.region,
             sum(fct.value_nzd) as value_nzd
-        from main_marts.fct_trade_transactions as fct
-        join main_marts.dim_country as dim_country
+        from marts.fct_trade_transactions as fct
+        join marts.dim_country as dim_country
           on fct.country_key = dim_country.country_key
         where fct.trade_direction = 'Export'
         group by 1, 2
@@ -250,8 +250,8 @@ def experiments(con: duckdb.DuckDBPyConnection, repeats: int) -> list[dict]:
             stg.partner_country_name as country_name,
             dim_country.region,
             sum(stg.total_export_value_fob_nzd) as value_nzd
-        from main_staging.stg_stats_nz__exports as stg
-        join main_marts.dim_country as dim_country
+        from staging.stg_stats_nz__exports as stg
+        join marts.dim_country as dim_country
           on stg.partner_country_name = dim_country.country_name
          and stg.month_start_date between dim_country.valid_from and dim_country.valid_to
         group by 1, 2
@@ -275,18 +275,18 @@ def experiments(con: duckdb.DuckDBPyConnection, repeats: int) -> list[dict]:
     # rather than from wall-clock timings of a dbt invocation.
     con.execute(f"""
         create or replace table {BENCH_SCHEMA}.fct_incremental_target as
-        select * from main_marts.fct_trade_transactions
+        select * from marts.fct_trade_transactions
     """)
 
     full_rebuild = f"""
         create or replace table {BENCH_SCHEMA}.fct_incremental_target as
-        select * from main_marts.fct_trade_transactions
+        select * from marts.fct_trade_transactions
     """
     incremental_reload = f"""
         delete from {BENCH_SCHEMA}.fct_incremental_target
         where month_start_date >= '2024-10-01';
         insert into {BENCH_SCHEMA}.fct_incremental_target
-        select * from main_marts.fct_trade_transactions
+        select * from marts.fct_trade_transactions
         where month_start_date >= '2024-10-01';
     """
     medians = measure(
@@ -295,7 +295,7 @@ def experiments(con: duckdb.DuckDBPyConnection, repeats: int) -> list[dict]:
     results.append(
         {
             "name": "Incremental delete+insert of the 3-month lookback rather than rebuilding the fact",
-            "before_label": "full rebuild, 60 months",
+            "before_label": "full rebuild, 120 months",
             "after_label": "delete+insert, 3 months",
             **medians,
         }
@@ -338,10 +338,10 @@ def main(argv: list[str] | None = None) -> int:
     build_variant_tables(con)
 
     fact_rows = con.execute(
-        "select count(*) from main_marts.fct_trade_transactions"
+        "select count(*) from marts.fct_trade_transactions"
     ).fetchone()[0]
     agg_rows = con.execute(
-        "select count(*) from main_marts.agg_trade_monthly_partner"
+        "select count(*) from marts.agg_trade_monthly_partner"
     ).fetchone()[0]
 
     results = experiments(con, args.repeats)
@@ -352,7 +352,10 @@ def main(argv: list[str] | None = None) -> int:
         "# Measured query performance (DuckDB)\n\n"
         "Generated by `analysis/benchmark_duckdb.py`. Regenerate rather than edit.\n\n"
         + table
-        + "\n"
+        + "\n",
+        # Explicit: Python on Windows defaults to the locale codepage, which
+        # turns any non-ASCII character in the table into mojibake.
+        encoding="utf-8",
     )
     print(table)
     print(f"\nwritten to {args.out}")
